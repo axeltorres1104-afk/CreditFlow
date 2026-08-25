@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CreditFlow | Credit Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="dashboard.js" defer></script>
+    <script src="app.js"></script>
+    <script src="dashboard.js" defer></script>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <a href="#" class="brand">
+        <div class="logo">C</div>
+
+        <div class="brand-text">
+          <strong>CREDITFLOW</strong>
+          <span>CREDIT MANAGEMENT SYSTEM</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#product">PRODUCTO</a>
+        <a href="#clients">CLIENTES</a>
+        <a href="#credits">CRÉDITOS</a>
+        <a href="#simulator">SIMULADOR</a>
+        <a href="#support">SOPORTE</a>
+      </nav>
+
+      <button class="dashboard-btn">
+        DASHBOARD
+        <span>↗</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="product">
+        <div class="vertical-title">
+          <i></i>
+          <span>PLATAFORMA DE GESTIÓN CREDITICIA</span>
+          <b></b>
+        </div>
+
+        <div class="credit-background">CREDIT</div>
+
+        <div class="hero-message">
+          <div class="blue-line"></div>
+
+          <h1>
+            GESTIONÁ CRÉDITOS.<br />
+            EVALUÁ SOLICITUDES.<br />
+            TOMÁ DECISIONES.
+          </h1>
+
+          <p>
+            CreditFlow centraliza clientes, solicitudes y simulaciones de
+            crédito en una plataforma simple, clara y fácil de utilizar.
+          </p>
+
+          <button class="primary-btn">
+            INGRESAR AL SISTEMA
+            <span>↗</span>
+          </button>
+
+          <div class="stack">
+            <div class="tech">
+              <div class="tech-circle">J</div>
+              <strong>JAVA</strong>
+              <span>BACKEND</span>
+            </div>
+
+            <div class="tech">
+              <div class="tech-circle">S</div>
+              <strong>SPRING BOOT</strong>
+              <span>API REST</span>
+            </div>
+
+            <div class="tech">
+              <div class="tech-circle">P</div>
+              <strong>POSTGRESQL</strong>
+              <span>BASE DE DATOS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-area">
+          <div class="circle circle-large"></div>
+          <div class="circle circle-small"></div>
+
+          <article class="application-card">
+            <div class="application-header">
+              <span>SOLICITUD #0001</span>
+
+              <div class="status-badge">
+                APROBADA
+                <b>✓</b>
+              </div>
+            </div>
+
+            <div class="person">
+              <div class="avatar">JP</div>
+
+              <div>
+                <strong>Juan Pérez</strong>
+                <span>DNI 40.123.456</span>
+              </div>
+            </div>
+
+            <div class="data-row">
+              <span>MONTO SOLICITADO</span>
+              <strong>$ 800.000</strong>
+            </div>
+
+            <div class="data-row">
+              <span>PLAZO</span>
+              <strong>12 MESES</strong>
+            </div>
+
+            <div class="data-row">
+              <span>CUOTA ESTIMADA</span>
+              <strong>$ 103.333</strong>
+            </div>
+
+            <div class="application-status">
+              <span>ESTADO DE SOLICITUD</span>
+              <strong>APROBADA</strong>
+            </div>
+          </article>
+
+          <article class="recent-card" id="clients">
+            <div class="recent-header">
+              <strong>CLIENTES RECIENTES</strong>
+              <span>04</span>
+            </div>
+
+            <div class="recent-client">
+              <div class="small-avatar">JP</div>
+
+              <div>
+                <strong>Juan Pérez</strong>
+                <span>DNI 40.123.456</span>
+              </div>
+
+              <i class="active"></i>
+            </div>
+
+            <div class="recent-client">
+              <div class="small-avatar">MG</div>
+
+              <div>
+                <strong>María Gómez</strong>
+                <span>DNI 32.987.654</span>
+              </div>
+
+              <i></i>
+            </div>
+
+            <div class="recent-client">
+              <div class="small-avatar">CL</div>
+
+              <div>
+                <strong>Carlos López</strong>
+                <span>DNI 28.765.432</span>
+              </div>
+
+              <i></i>
+            </div>
+
+            <div class="recent-client">
+              <div class="small-avatar">LF</div>
+
+              <div>
+                <strong>Laura Fernández</strong>
+                <span>DNI 41.234.567</span>
+              </div>
+
+              <i></i>
+            </div>
+
+            <button>
+              VER CLIENTES
+              <span>→</span>
+            </button>
+          </article>
+
+          <div class="building">
+            <div class="building-line one"></div>
+            <div class="building-line two"></div>
+            <div class="building-line three"></div>
+            <div class="building-line four"></div>
+            <div class="building-line five"></div>
+          </div>
+
+          <article class="document">
+            <div class="clip">◯</div>
+
+            <strong>SOLICITUD DE CRÉDITO</strong>
+
+            <small>FORMULARIO</small>
+
+            <h4>DATOS PERSONALES</h4>
+
+            <i class="line long"></i>
+            <i class="line medium"></i>
+            <i class="line medium"></i>
+            <i class="line short"></i>
+
+            <h4>INFORMACIÓN LABORAL</h4>
+
+            <i class="line long"></i>
+            <i class="line medium"></i>
+
+            <div class="signature">CreditFlow</div>
+          </article>
+
+          <div class="flow-background">FLOW</div>
+
+          <div class="approved-stamp">
+            <span>SOLICITUD</span>
+            <strong>APROBADA</strong>
+            <span>VERIFICADA</span>
+          </div>
+
+          <div class="control-message">
+            <div></div>
+
+            <span>
+              CONTROL TOTAL<br />
+              SOBRE TUS<br />
+              OPERACIONES
+            </span>
+
+            <i></i>
+          </div>
+        </div>
+
+        <div class="scroll">
+          <span>│</span>
+          <div>⌄</div>
+          <small>SCROLL</small>
+        </div>
+      </section>
+
+      <section class="system-section" id="credits">
+        <div class="system-intro">
+          <span class="section-label"> <b>01</b> / EL SISTEMA </span>
+
+          <h2>
+            TODO EL PROCESO<br />
+            EN UN SOLO <em>LUGAR.</em>
+          </h2>
+        </div>
+
+        <div class="system-features">
+          <article>
+            <div class="feature-icon">♙</div>
+            <strong>CLIENTES</strong>
+            <p>
+              Registro y consulta de información personal, laboral y financiera.
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">▤</div>
+            <strong>SOLICITUDES</strong>
+            <p>
+              Creación y seguimiento de solicitudes vinculadas a cada cliente.
+            </p>
+          </article>
+
+          <article id="simulator">
+            <div class="feature-icon">▦</div>
+            <strong>SIMULACIÓN</strong>
+            <p>
+              Cálculo del monto, plazo, tasa y cuota estimada antes de decidir.
+            </p>
+          </article>
+
+          <article>
+            <div class="feature-icon">✓</div>
+            <strong>ESTADOS</strong>
+            <p>Gestión de solicitudes pendientes, aprobadas o rechazadas.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="support-section" id="support">
+        <div class="support-title">
+          <span> <b>02</b> / SOPORTE </span>
+
+          <h2>
+            ¿NECESITÁS<br />
+            <em>AYUDA?</em>
+          </h2>
+        </div>
+
+        <div class="support-options">
+          <article>
+            <div class="support-icon">♧</div>
+            <strong>SOPORTE TÉCNICO</strong>
+            <p>Problemas relacionados con el funcionamiento del sistema.</p>
+          </article>
+
+          <article>
+            <div class="support-icon">▢</div>
+            <strong>CONSULTAS</strong>
+            <p>Preguntas sobre clientes, créditos y simulaciones.</p>
+          </article>
+
+          <article>
+            <div class="support-icon">✉</div>
+            <strong>CONTACTO</strong>
+            <p>Comunicación general relacionada con el proyecto.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

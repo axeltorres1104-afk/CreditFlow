@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CreditFlow | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="dashboard.js" defer></script>
+  </head>
+
+  <body>
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <div class="sidebar-logo">C</div>
+
+        <div>
+          <strong>CREDITFLOW</strong>
+          <span>MANAGEMENT SYSTEM</span>
+        </div>
+      </a>
+
+      <div class="menu-label">GESTIÓN</div>
+
+      <nav class="sidebar-menu">
+        <button class="menu-item active" data-section="home">
+          <span>⌂</span>
+          Dashboard
+        </button>
+
+        <button class="menu-item" data-section="customers">
+          <span>♙</span>
+          Clientes
+        </button>
+
+        <button class="menu-item" data-section="credits">
+          <span>▤</span>
+          Créditos
+        </button>
+
+        <button class="menu-item" data-section="new-credit">
+          <span>＋</span>
+          Nueva solicitud
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-status">
+          <i></i>
+
+          <div>
+            <strong>SISTEMA ACTIVO</strong>
+            <span>CreditFlow API</span>
+          </div>
+        </div>
+
+        <a href="index.html" class="back-link"> ← Volver al inicio </a>
+      </div>
+    </aside>
+
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <span class="eyebrow">CREDIT MANAGEMENT</span>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+
+        <div class="header-right">
+          <div class="api-status">
+            <i></i>
+            API CONECTADA
+          </div>
+
+          <div class="user">
+            <div class="user-avatar">AT</div>
+
+            <div>
+              <strong>Administrador</strong>
+              <span>CreditFlow</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="content-section active" id="home">
+        <div class="welcome">
+          <div>
+            <span>RESUMEN GENERAL</span>
+
+            <h2>
+              CONTROL DE<br />
+              <em>CRÉDITOS.</em>
+            </h2>
+          </div>
+
+          <p>
+            Información general del sistema y acceso rápido a las principales
+            operaciones.
+          </p>
+        </div>
+
+        <div class="stats">
+          <article class="stat-card">
+            <span>CLIENTES</span>
+
+            <div>
+              <strong id="customer-count">—</strong>
+              <small>REGISTRADOS</small>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <span>SOLICITUDES</span>
+
+            <div>
+              <strong id="credit-count">—</strong>
+              <small>TOTALES</small>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <span>APROBADAS</span>
+
+            <div>
+              <strong id="approved-count">—</strong>
+              <small>CRÉDITOS</small>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <span>PENDIENTES</span>
+
+            <div>
+              <strong id="pending-count">—</strong>
+              <small>REVISIÓN</small>
+            </div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span>ACTIVIDAD</span>
+                <h3>Últimos clientes</h3>
+              </div>
+
+              <button data-go="customers">VER TODOS →</button>
+            </div>
+
+            <div id="recent-customers" class="recent-list">
+              <div class="empty-message">Cargando clientes...</div>
+            </div>
+          </article>
+
+          <article class="panel quick-panel">
+            <div class="panel-header">
+              <div>
+                <span>ACCESOS</span>
+                <h3>Acciones rápidas</h3>
+              </div>
+            </div>
+
+            <button class="quick-action" data-go="customers">
+              <div>＋</div>
+
+              <span>
+                <strong>Nuevo cliente</strong>
+                Registrar cliente
+              </span>
+
+              <b>→</b>
+            </button>
+
+            <button class="quick-action" data-go="new-credit">
+              <div>▤</div>
+
+              <span>
+                <strong>Nueva solicitud</strong>
+                Crear crédito
+              </span>
+
+              <b>→</b>
+            </button>
+
+            <button class="quick-action" data-go="credits">
+              <div>✓</div>
+
+              <span>
+                <strong>Ver créditos</strong>
+                Consultar solicitudes
+              </span>
+
+              <b>→</b>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" id="customers">
+        <div class="section-heading">
+          <div>
+            <span>GESTIÓN DE CLIENTES</span>
+            <h2>Clientes</h2>
+          </div>
+
+          <button class="black-button" id="show-customer-form">
+            + NUEVO CLIENTE
+          </button>
+        </div>
+
+        <div class="form-panel hidden" id="customer-form-panel">
+          <div class="form-title">
+            <div>
+              <span>NUEVO REGISTRO</span>
+              <h3>Registrar cliente</h3>
+            </div>
+
+            <button id="close-customer-form">×</button>
+          </div>
+
+          <form id="customer-form">
+            <div class="form-grid">
+              <label>
+                Nombre
+                <input type="text" id="firstName" required />
+              </label>
+
+              <label>
+                Apellido
+                <input type="text" id="lastName" required />
+              </label>
+
+              <label>
+                Documento
+                <input type="text" id="documentNumber" required />
+              </label>
+
+              <label>
+                Email
+                <input type="email" id="email" required />
+              </label>
+
+              <label>
+                Teléfono
+                <input type="text" id="phone" />
+              </label>
+
+              <label>
+                Fecha de nacimiento
+                <input type="date" id="birthDate" />
+              </label>
+
+              <label>
+                Situación laboral
+
+                <select id="employmentStatus">
+                  <option value="EMPLOYED">Empleado</option>
+
+                  <option value="SELF_EMPLOYED">Independiente</option>
+
+                  <option value="UNEMPLOYED">Desempleado</option>
+                </select>
+              </label>
+
+              <label>
+                Ingreso mensual
+
+                <input type="number" id="monthlyIncome" min="0" step="0.01" />
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                class="secondary-button"
+                id="cancel-customer"
+              >
+                CANCELAR
+              </button>
+
+              <button type="submit" class="black-button">
+                GUARDAR CLIENTE
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-panel">
+          <div class="table-top">
+            <div>
+              <span>BASE DE DATOS</span>
+              <strong>Clientes registrados</strong>
+            </div>
+
+            <input
+              type="text"
+              id="customer-search"
+              placeholder="Buscar cliente..."
+            />
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>CLIENTE</th>
+                  <th>DOCUMENTO</th>
+                  <th>EMAIL</th>
+                  <th>ESTADO LABORAL</th>
+                  <th>INGRESO</th>
+                </tr>
+              </thead>
+
+              <tbody id="customers-table-body">
+                <tr>
+                  <td colspan="6">Cargando clientes...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="credits">
+        <div class="section-heading">
+          <div>
+            <span>GESTIÓN CREDITICIA</span>
+            <h2>Créditos</h2>
+          </div>
+
+          <button class="black-button" data-go="new-credit">
+            + NUEVA SOLICITUD
+          </button>
+        </div>
+
+        <div class="table-panel">
+          <div class="table-top">
+            <div>
+              <span>SOLICITUDES</span>
+              <strong>Historial de créditos</strong>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>CLIENTE</th>
+                  <th>MONTO</th>
+                  <th>PLAZO</th>
+                  <th>TASA</th>
+                  <th>CUOTA</th>
+                  <th>ESTADO</th>
+                </tr>
+              </thead>
+
+              <tbody id="credits-table-body">
+                <tr>
+                  <td colspan="7">Cargando solicitudes...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="new-credit">
+        <div class="section-heading">
+          <div>
+            <span>NUEVA OPERACIÓN</span>
+            <h2>Solicitud de crédito</h2>
+          </div>
+        </div>
+
+        <div class="credit-layout">
+          <div class="form-panel credit-form-panel">
+            <div class="form-title">
+              <div>
+                <span>SIMULADOR</span>
+                <h3>Datos de la solicitud</h3>
+              </div>
+            </div>
+
+            <form id="credit-form">
+              <label>
+                Cliente
+
+                <select id="credit-customer" required>
+                  <option value="">Seleccionar cliente</option>
+                </select>
+              </label>
+
+              <label>
+                Monto solicitado
+
+                <input
+                  type="number"
+                  id="requestedAmount"
+                  min="1"
+                  step="0.01"
+                  required
+                />
+              </label>
+
+              <label>
+                Plazo
+
+                <select id="termMonths" required>
+                  <option value="">Seleccionar plazo</option>
+
+                  <option value="6">6 meses</option>
+
+                  <option value="12">12 meses</option>
+
+                  <option value="18">18 meses</option>
+
+                  <option value="24">24 meses</option>
+                </select>
+              </label>
+
+              <button type="submit" class="black-button full-button">
+                CREAR SOLICITUD
+              </button>
+            </form>
+          </div>
+
+          <div class="simulation-card">
+            <span>SIMULACIÓN</span>
+
+            <h3>Resumen estimado</h3>
+
+            <div class="simulation-row">
+              <span>Monto</span>
+              <strong id="preview-amount">$ 0</strong>
+            </div>
+
+            <div class="simulation-row">
+              <span>Plazo</span>
+              <strong id="preview-term">—</strong>
+            </div>
+
+            <div class="simulation-row">
+              <span>Tasa</span>
+              <strong>55%</strong>
+            </div>
+
+            <div class="simulation-row important">
+              <span>Cuota estimada</span>
+              <strong id="preview-installment"> $ 0 </strong>
+            </div>
+
+            <small>
+              El cálculo mostrado es una estimación previa a la creación de la
+              solicitud.
+            </small>
+          </div>
+        </div>
+      </section>
+
+      <div id="notification" class="notification"></div>
+    </main>
+  </body>
+</html>
