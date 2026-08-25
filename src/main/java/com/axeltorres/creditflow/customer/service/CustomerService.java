@@ -15,11 +15,22 @@ public class CustomerService {
     public CustomerService(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
     }
-
+ 
     public Customer create(Customer customer) {
-        return customerRepository.save(customer);
+
+    if (customerRepository.existsByDocumentNumber(customer.getDocumentNumber())) {
+        throw new IllegalArgumentException(
+                "Ya existe un cliente con ese número de documento"
+        );
     }
 
+    if (customerRepository.existsByEmail(customer.getEmail())) {
+        throw new IllegalArgumentException(
+                "Ya existe un cliente con ese email"
+        );
+    }
+    return customerRepository.save(customer);
+}
     public List<Customer> findAll() {
         return customerRepository.findAll();
     }

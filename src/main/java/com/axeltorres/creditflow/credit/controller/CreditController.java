@@ -2,6 +2,7 @@ package com.axeltorres.creditflow.credit.controller;
 
 import com.axeltorres.creditflow.credit.entity.CreditApplication;
 import com.axeltorres.creditflow.credit.service.CreditService;
+import com.axeltorres.creditflow.credit.entity.CreditStatus;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -43,4 +44,19 @@ public class CreditController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+    @PatchMapping("/{id}/status")
+public ResponseEntity<CreditApplication> updateStatus(
+        @PathVariable Long id,
+        @RequestParam CreditStatus status) {
+
+    return creditService.updateStatus(id, status)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+}
+@GetMapping("/customer/{customerId}")
+public List<CreditApplication> findByCustomer(
+        @PathVariable Long customerId) {
+
+    return creditService.findByCustomerId(customerId);
+}
 }
